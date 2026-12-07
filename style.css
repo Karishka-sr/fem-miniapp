@@ -1,0 +1,99 @@
+:root {
+  --bg: #0f1120;
+  --bg2: #0b0d18;
+  --card: #1a1d33;
+  --card2: #232746;
+  --text: #eef0ff;
+  --hint: #9aa0c0;
+  --accent: #ff6fae;
+  --accent2: #7c6cff;
+  --line: #2c2f52;
+  --ok: #4ade80;
+  --bad: #ff6b6b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.app { display: flex; flex-direction: column; height: 100vh; max-width: 720px; margin: 0 auto; }
+
+.top {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px;
+  background: linear-gradient(135deg, #23204a, #3a2050 55%, #4a1f45);
+}
+.avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.25); background: #333; }
+.who { flex: 1; min-width: 0; }
+.name { font-weight: 700; font-size: 17px; }
+.bio { font-size: 12px; color: var(--hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill { font-size: 22px; padding: 4px 8px; background: rgba(255,255,255,.08); border-radius: 14px; }
+
+.tabs { display: flex; gap: 6px; padding: 10px 10px 8px; overflow-x: auto; background: var(--bg2); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; border: none; background: var(--card); color: var(--hint); padding: 8px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s; }
+.tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+
+main { flex: 1; overflow: hidden; position: relative; }
+.pane { position: absolute; inset: 0; display: none; flex-direction: column; padding: 12px; overflow-y: auto; }
+.pane.active { display: flex; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 7px 11px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+.chips button:active { background: var(--card2); }
+
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 8px; }
+.msg { max-width: 85%; padding: 10px 13px; border-radius: 16px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; animation: pop .18s ease; }
+@keyframes pop { from { transform: translateY(4px); opacity: 0; } to { transform: none; opacity: 1; } }
+.msg.me { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-bottom-right-radius: 5px; }
+.msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.msg.quick { border-left: 3px solid var(--accent); }
+
+.inputbar { display: flex; gap: 8px; padding-top: 8px; }
+.inputbar textarea, .inputbar input, .toolbox textarea, #noteInput, select {
+  flex: 1; resize: none; background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; font-size: 14px; font-family: inherit; outline: none;
+}
+.send { width: 46px; flex: 0 0 46px; border: none; border-radius: 14px; font-size: 18px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; cursor: pointer; }
+.send:active { transform: scale(.95); }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.grid button { text-align: left; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 13px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.grid button:active { background: var(--card2); }
+
+.toolbox { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tool-title { font-weight: 700; font-size: 15px; }
+.toolbox textarea { min-height: 90px; }
+.primary { border: none; border-radius: 14px; padding: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+.output { white-space: pre-wrap; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.5; min-height: 20px; }
+.hidden { display: none !important; }
+
+.gamebox { margin-top: 14px; }
+.gamebox .row { display: flex; gap: 8px; margin: 8px 0; align-items: center; flex-wrap: wrap; }
+.gamebox input { flex: 1; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 11px; font-size: 14px; }
+.ttt { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; justify-content: center; margin: 10px 0; }
+.ttt button { width: 84px; height: 84px; font-size: 34px; font-weight: 800; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+.big { font-size: 40px; text-align: center; margin: 12px 0; }
+.score { color: var(--hint); font-size: 13px; }
+
+.notes { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.notes li { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.notes li.done span { text-decoration: line-through; color: var(--hint); }
+.notes li span { flex: 1; }
+.notes li button { border: none; background: transparent; color: var(--bad); font-size: 16px; cursor: pointer; }
+.muted { color: var(--hint); font-size: 12px; margin-top: 10px; }
+
+.calc-display { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; font-size: 30px; text-align: right; margin-bottom: 12px; overflow-x: auto; min-height: 26px; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-grid button { padding: 16px 0; font-size: 20px; font-weight: 700; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+.calc-grid button.op { background: var(--card2); color: var(--accent); }
+.calc-grid button.eq { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.calc-grid button:active { transform: scale(.96); }
+
+.typing::after { content: "▋"; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }

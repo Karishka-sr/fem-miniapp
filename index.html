@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Фем • Mini App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <img id="avatar" class="avatar" src="avatar.jpg" alt="" />
+      <div class="who">
+        <div id="botName" class="name">Загрузка…</div>
+        <div id="botBio" class="bio">…</div>
+      </div>
+      <div id="season" class="pill" title="Сезон">🎀</div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="chat">💬 Чат</button>
+      <button class="tab" data-tab="tools">🧰 Инструменты</button>
+      <button class="tab" data-tab="games">🎮 Игры</button>
+      <button class="tab" data-tab="notes">📝 Дела</button>
+      <button class="tab" data-tab="calc">🧮 Кальк</button>
+    </nav>
+
+    <main>
+      <section class="pane active" id="pane-chat">
+        <div class="chips" id="chatChips">
+          <button data-mode="compliment">💖 Комплимент</button>
+          <button data-mode="joke">😂 Шутка</button>
+          <button data-mode="poem">📜 Стих</button>
+          <button data-mode="idea">💡 Идея</button>
+          <button data-mode="meme">🐱 Мем</button>
+          <button data-mode="roast">🔥 Подкол</button>
+          <button data-mode="quiz">❓ Викторина</button>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="inputbar">
+          <textarea id="chatInput" rows="1" placeholder="Напиши сообщение…"></textarea>
+          <button id="sendBtn" class="send">➤</button>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-tools">
+        <div class="grid" id="toolsGrid"></div>
+        <div class="toolbox hidden" id="toolbox">
+          <div class="tool-title" id="toolTitle"></div>
+          <textarea id="toolInput" placeholder="Введи текст…"></textarea>
+          <button id="toolRun" class="primary">Выполнить</button>
+          <div class="output" id="toolOutput"></div>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-games">
+        <div class="grid" id="gamesGrid">
+          <button data-game="guess">🎯 Угадай число</button>
+          <button data-game="ttt">⭕ Крестики-нолики</button>
+          <button data-game="quiz">❓ Викторина</button>
+          <button data-game="rps">✊ Камень-ножницы-бумага</button>
+          <button data-game="dice">🎲 Кубик</button>
+          <button data-game="coin">🪙 Монетка</button>
+        </div>
+        <div class="gamebox hidden" id="gamebox"></div>
+      </section>
+
+      <section class="pane" id="pane-notes">
+        <div class="inputbar">
+          <input id="noteInput" placeholder="Новое дело…" />
+          <button id="noteAdd" class="send">+</button>
+        </div>
+        <ul id="notesList" class="notes"></ul>
+        <div class="muted">Список хранится в этом устройстве.</div>
+      </section>
+
+      <section class="pane" id="pane-calc">
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-grid" id="calcGrid"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
